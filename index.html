@@ -48,6 +48,7 @@
       <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H5"/></symbol>
     </defs>
   </svg>
 
@@ -79,9 +80,15 @@
         <a href="#contacto" class="btn btn--sm">Quiero Sentinel</a>
       </nav>
 
-      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header__actions">
+        <button class="cart-trigger" id="cartToggle" type="button" aria-label="Abrir carrito" aria-haspopup="dialog" aria-controls="cartDialog">
+          <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
+          <span class="cart-trigger__count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -692,59 +699,54 @@
           <p>Un espacio para descubrir el dispositivo, sus accesorios y artículos de la marca.</p>
         </div>
 
-        <!-- Cambia imágenes, nombres, descripciones y precios de muestra por los datos reales. -->
         <div class="merch-grid">
-          <article class="merch-card reveal">
+          <article class="merch-card reveal" data-product-id="estuche">
             <div class="merch-card__visual">
-              <span class="merch-card__badge">Producto principal</span>
-              <span class="merch-card__placeholder" aria-hidden="true"><svg class="ico"><use href="#i-cube"/></svg><small>Agrega una foto</small></span>
-              <img src="img/galeria-1.jpeg" alt="Dispositivo Sentinel" onerror="this.remove()">
-            </div>
-            <div class="merch-card__body">
-              <span class="merch-card__category">Dispositivo</span>
-              <h3>Sentinel</h3>
-              <p>Sensor de seguridad para acompañar a las personas mayores en su día a día.</p>
-              <div class="merch-card__price">Precio por definir</div>
-              <a href="#contacto" class="btn btn--block merch-card__button">Consultar</a>
-            </div>
-          </article>
-          <article class="merch-card reveal">
-            <div class="merch-card__visual">
-              <span class="merch-card__placeholder" aria-hidden="true"><svg class="ico"><use href="#i-shirt"/></svg><small>Agrega una foto</small></span>
-              <img src="img/merch/producto-2.jpg" alt="Foto del producto 2" onerror="this.remove()">
+              <img src="img/merch/ESTUCHE.png" alt="Estuche protector acolchado para SENTINEL" onerror="this.remove()">
             </div>
             <div class="merch-card__body">
               <span class="merch-card__category">Accesorio</span>
-              <h3>Nombre del producto 2</h3>
-              <p>Escribe aquí una breve descripción de este accesorio.</p>
-              <div class="merch-card__price">Precio por definir</div>
-              <a href="#contacto" class="btn btn--ghost btn--block merch-card__button">Consultar</a>
+              <h3>Estuche protector SENTINEL</h3>
+              <p>Estuche compacto con acabado acolchado, diseñado para proteger el dispositivo de golpes, rayaduras y polvo cuando no está en uso.</p>
+              <div class="merch-card__price" data-price="40">S/ 40</div>
+              <button type="button" class="btn btn--ghost btn--block merch-card__button" data-cart-add>Comprar</button>
             </div>
           </article>
-          <article class="merch-card reveal">
+          <article class="merch-card reveal" data-product-id="kit-carga">
             <div class="merch-card__visual">
-              <span class="merch-card__placeholder" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg><small>Agrega una foto</small></span>
-              <img src="img/merch/producto-3.jpg" alt="Foto del producto 3" onerror="this.remove()">
+              <img src="img/merch/CARGADOR.png" alt="Cable USB-C y adaptador de corriente SENTINEL" onerror="this.remove()">
             </div>
             <div class="merch-card__body">
-              <span class="merch-card__category">Merchandising</span>
-              <h3>Nombre del producto 3</h3>
-              <p>Escribe aquí una breve descripción de este artículo.</p>
-              <div class="merch-card__price">Precio por definir</div>
-              <a href="#contacto" class="btn btn--ghost btn--block merch-card__button">Consultar</a>
+              <span class="merch-card__category">Accesorio</span>
+              <h3>Kit de carga SENTINEL</h3>
+              <p>Incluye cable USB-C y adaptador de corriente para facilitar la recarga del dispositivo y mantenerlo listo para su funcionamiento.</p>
+              <div class="merch-card__price" data-price="80">S/ 80</div>
+              <button type="button" class="btn btn--ghost btn--block merch-card__button" data-cart-add>Comprar</button>
             </div>
           </article>
-          <article class="merch-card reveal">
+          <article class="merch-card reveal" data-product-id="clip">
             <div class="merch-card__visual">
-              <span class="merch-card__placeholder" aria-hidden="true"><svg class="ico"><use href="#i-zap"/></svg><small>Agrega una foto</small></span>
-              <img src="img/merch/producto-4.jpg" alt="Foto del producto 4" onerror="this.remove()">
+              <img src="img/merch/Clip.png" alt="Clip desmontable de sujeción para SENTINEL" onerror="this.remove()">
             </div>
             <div class="merch-card__body">
-              <span class="merch-card__category">Edición especial</span>
-              <h3>Nombre del producto 4</h3>
-              <p>Escribe aquí una breve descripción de esta edición.</p>
-              <div class="merch-card__price">Precio por definir</div>
-              <a href="#contacto" class="btn btn--ghost btn--block merch-card__button">Consultar</a>
+              <span class="merch-card__category">Accesorio</span>
+              <h3>Clip de sujeción SENTINEL</h3>
+              <p>Accesorio desmontable que permite sujetar el dispositivo al bolsillo o a la cintura de la ropa, facilitando su transporte durante las actividades diarias.</p>
+              <div class="merch-card__price" data-price="20">S/ 20</div>
+              <button type="button" class="btn btn--ghost btn--block merch-card__button" data-cart-add>Comprar</button>
+            </div>
+          </article>
+          <article class="merch-card reveal" data-product-id="sentinel">
+            <div class="merch-card__visual">
+              <span class="merch-card__badge">Producto principal</span>
+              <img src="img/merch/DISP.png" alt="Dispositivo portátil SENTINEL" onerror="this.remove()">
+            </div>
+            <div class="merch-card__body">
+              <span class="merch-card__category">Dispositivo</span>
+              <h3>SENTINEL</h3>
+              <p>Dispositivo compacto y portátil diseñado para brindar seguridad a los adultos mayores mediante alertas de emergencia, ofreciendo tranquilidad a sus familiares.</p>
+              <div class="merch-card__price" data-price="340">S/ 340.00</div>
+              <button type="button" class="btn btn--block merch-card__button" data-cart-add>Comprar</button>
             </div>
           </article>
         </div>
@@ -878,6 +880,28 @@
       <small>© <span id="year"></span> Sentinel. Todos los derechos reservados.</small>
     </div>
   </footer>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-dialog__header">
+      <div>
+        <span class="eyebrow">Compra</span>
+        <h2 id="cartTitle">Tu carrito</h2>
+      </div>
+      <button class="cart-dialog__close" id="cartClose" type="button" aria-label="Cerrar carrito">
+        <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+      </button>
+    </div>
+    <div class="cart-dialog__body">
+      <p class="cart-empty" id="cartEmpty">Tu carrito está vacío. Agrega productos desde la tienda para iniciar tu compra.</p>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
+    <div class="cart-dialog__footer" id="cartFooter" hidden>
+      <div class="cart-summary"><span>Subtotal</span><strong id="cartSubtotal">S/ 0.00</strong></div>
+      <p class="cart-demo-note">Demostración: verás una confirmación, pero no se enviarán pedidos ni se realizarán cobros.</p>
+      <button class="btn btn--block" id="cartCheckout" type="button">Confirmar compra</button>
+      <p class="cart-status" id="cartStatus" role="status" hidden></p>
+    </div>
+  </dialog>
 
   <!-- Visor de imágenes de la galería -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>

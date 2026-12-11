@@ -232,6 +232,156 @@
   productVideo.addEventListener('pause', () => productVideoFrame.classList.remove('is-playing'));
   productVideo.addEventListener('ended', () => productVideoFrame.classList.remove('is-playing'));
 
+  // ---------- Carrito de compra (demostración local) ----------
+  const cart = new Map();
+  const cartDialog = $('#cartDialog');
+  const cartToggle = $('#cartToggle');
+  const cartClose = $('#cartClose');
+  const cartCount = $('#cartCount');
+  const cartEmpty = $('#cartEmpty');
+  const cartItems = $('#cartItems');
+  const cartFooter = $('#cartFooter');
+  const cartSubtotal = $('#cartSubtotal');
+  const cartCheckout = $('#cartCheckout');
+  const cartStatus = $('#cartStatus');
+  const formatPrice = amount => `S/ ${amount.toFixed(2)}`;
+
+  function renderCart() {
+    let quantity = 0;
+    let subtotal = 0;
+    cartItems.replaceChildren();
+
+    cart.forEach(item => {
+      quantity += item.quantity;
+      subtotal += item.price * item.quantity;
+
+      const row = document.createElement('article');
+      row.className = 'cart-item';
+
+      const image = document.createElement('img');
+      image.className = 'cart-item__image';
+      image.src = item.image;
+      image.alt = '';
+
+      const content = document.createElement('div');
+      content.className = 'cart-item__content';
+
+      const title = document.createElement('h3');
+      title.className = 'cart-item__title';
+      title.textContent = item.name;
+
+      const unitPrice = document.createElement('span');
+      unitPrice.className = 'cart-item__unit';
+      unitPrice.textContent = `${formatPrice(item.price)} c/u`;
+
+      const lineTotal = document.createElement('strong');
+      lineTotal.className = 'cart-item__line-total';
+      lineTotal.textContent = formatPrice(item.price * item.quantity);
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-item__controls';
+
+      const quantityControl = document.createElement('div');
+      quantityControl.className = 'cart-item__quantity';
+
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.dataset.cartAction = 'decrease';
+      decrease.dataset.productId = item.id;
+      decrease.setAttribute('aria-label', `Reducir cantidad de ${item.name}`);
+      decrease.textContent = '−';
+      decrease.disabled = item.quantity === 1;
+
+      const quantityLabel = document.createElement('span');
+      quantityLabel.textContent = String(item.quantity);
+
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.dataset.cartAction = 'increase';
+      increase.dataset.productId = item.id;
+      increase.setAttribute('aria-label', `Aumentar cantidad de ${item.name}`);
+      increase.textContent = '+';
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-item__remove';
+      remove.dataset.cartAction = 'remove';
+      remove.dataset.productId = item.id;
+      remove.textContent = 'Quitar';
+
+      quantityControl.append(decrease, quantityLabel, increase);
+      controls.append(quantityControl, remove);
+      content.append(title, unitPrice, lineTotal, controls);
+      row.append(image, content);
+      cartItems.append(row);
+    });
+
+    cartCount.textContent = String(quantity);
+    cartToggle.setAttribute('aria-label', `Abrir carrito, ${quantity} productos`);
+    cartEmpty.hidden = cart.size > 0;
+    cartFooter.hidden = cart.size === 0;
+    cartSubtotal.textContent = formatPrice(subtotal);
+    cartStatus.hidden = true;
+  }
+
+  function addProductToCart(button) {
+    const card = button.closest('.merch-card');
+    const priceNode = card && card.querySelector('.merch-card__price[data-price]');
+    const imageNode = card && card.querySelector('.merch-card__visual img');
+    const id = card && card.dataset.productId;
+    const nameNode = card && card.querySelector('h3');
+    const name = nameNode ? nameNode.textContent.trim() : '';
+    const price = priceNode ? Number(priceNode.dataset.price) : NaN;
+    const image = imageNode ? imageNode.getAttribute('src') : '';
+
+    if (!id || !name || !image || !Number.isFinite(price) || price < 0) {
+      console.error('No se pudo agregar el producto: faltan datos válidos en su tarjeta.', card);
+      return;
+    }
+
+    const existing = cart.get(id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.set(id, { id, name, price, image, quantity: 1 });
+    }
+
+    renderCart();
+    if (!cartDialog.open) cartDialog.showModal();
+    cartClose.focus();
+  }
+
+  cartToggle.addEventListener('click', () => {
+    renderCart();
+    cartDialog.showModal();
+    cartClose.focus();
+  });
+  cartClose.addEventListener('click', () => cartDialog.close());
+  cartDialog.addEventListener('click', event => {
+    if (event.target === cartDialog) cartDialog.close();
+  });
+  $$('[data-cart-add]').forEach(button => button.addEventListener('click', () => addProductToCart(button)));
+  cartItems.addEventListener('click', event => {
+    const button = event.target.closest('button[data-cart-action]');
+    if (!button) return;
+
+    const item = cart.get(button.dataset.productId);
+    if (!item) {
+      console.error('No se encontró el producto seleccionado en el carrito.', button.dataset.productId);
+      return;
+    }
+
+    if (button.dataset.cartAction === 'increase') item.quantity += 1;
+    if (button.dataset.cartAction === 'decrease' && item.quantity > 1) item.quantity -= 1;
+    if (button.dataset.cartAction === 'remove') cart.delete(item.id);
+    renderCart();
+  });
+  cartCheckout.addEventListener('click', () => {
+    cartStatus.textContent = '¡Pedido confirmado correctamente! Esta es una demostración: no se envió ningún pedido ni se realizó un cobro.';
+    cartStatus.hidden = false;
+  });
+  renderCart();
+
   // ---------- Galería: visor ampliado ----------
   const lb = $('#lightbox');
   const lbImg = $('img', lb);
