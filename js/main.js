@@ -225,6 +225,13 @@
     else if (v.requestFullscreen) v.requestFullscreen();
   });
 
+  // ---------- Video del producto ----------
+  const productVideo = $('.product-video__player');
+  const productVideoFrame = $('.product-video__frame');
+  productVideo.addEventListener('play', () => productVideoFrame.classList.add('is-playing'));
+  productVideo.addEventListener('pause', () => productVideoFrame.classList.remove('is-playing'));
+  productVideo.addEventListener('ended', () => productVideoFrame.classList.remove('is-playing'));
+
   // ---------- Galería: visor ampliado ----------
   const lb = $('#lightbox');
   const lbImg = $('img', lb);
