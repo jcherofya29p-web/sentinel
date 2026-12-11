@@ -244,6 +244,7 @@
   const cartSubtotal = $('#cartSubtotal');
   const cartCheckout = $('#cartCheckout');
   const cartStatus = $('#cartStatus');
+  const cartSuccess = $('#cartSuccess');
   const formatPrice = amount => `S/ ${amount.toFixed(2)}`;
 
   function renderCart() {
@@ -377,8 +378,15 @@
     renderCart();
   });
   cartCheckout.addEventListener('click', () => {
-    cartStatus.textContent = '¡Pedido confirmado correctamente! Esta es una demostración: no se envió ningún pedido ni se realizó un cobro.';
-    cartStatus.hidden = false;
+    cartSuccess.hidden = false;
+    cartDialog.classList.add('is-success');
+    window.setTimeout(() => {
+      cart.clear();
+      renderCart();
+      cartSuccess.hidden = true;
+      cartDialog.classList.remove('is-success');
+      cartDialog.close();
+    }, 2600);
   });
   renderCart();
 
