@@ -502,6 +502,39 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
 .product-video__points .ico { padding: 3px; color: #fff; background: var(--v600); border-radius: 50%; stroke-width: 3; }
 @keyframes videoPulse { 50% { box-shadow: 0 12px 34px rgba(26,11,61,.35), 0 0 0 12px rgba(124,58,237,.18); } }
 
+/* ---------- Aplicación Sentinel ---------- */
+.app-section .dark-bg { overflow: hidden; }
+.app-showcase { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(3rem, 7vw, 6rem); }
+.app-showcase__media {
+  position: relative; width: min(100%, 360px); margin-inline: auto; padding: 8px;
+  background: linear-gradient(145deg, rgba(196,181,253,.8), rgba(124,58,237,.35));
+  border: 1px solid rgba(255,255,255,.25); border-radius: 38px; box-shadow: 0 32px 80px rgba(0,0,0,.4);
+}
+.app-showcase__media::before {
+  content: ""; position: absolute; z-index: -1; inset: -18px; border: 1px solid rgba(196,181,253,.28);
+  border-radius: 48px; transform: rotate(-4deg); animation: appOrbit 24s linear infinite;
+}
+.app-showcase__video {
+  position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain;
+  background: #100a27; border-radius: 30px;
+}
+.app-showcase__badge {
+  position: absolute; z-index: 2; top: 1.2rem; left: 1.2rem; display: inline-flex; align-items: center; gap: .55rem;
+  padding: .5rem .8rem; color: #fff; background: rgba(26,11,61,.82); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px; font-size: .72rem; font-weight: 600; backdrop-filter: blur(8px);
+}
+.app-showcase__badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--v300); box-shadow: 0 0 0 4px rgba(196,181,253,.18); }
+.app-showcase__copy h2 { max-width: 720px; margin-bottom: 1rem; color: #fff; font-size: clamp(2rem, 4vw, 3rem); }
+.app-showcase__copy > p { max-width: 680px; color: var(--v200); font-size: 1.05rem; }
+.app-showcase__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 1.7rem 0; }
+.app-showcase__points li { display: flex; align-items: flex-start; gap: .7rem; color: var(--v100); font-size: .92rem; line-height: 1.5; }
+.app-showcase__points .ico { width: 1.3rem; height: 1.3rem; margin-top: .1rem; color: var(--v300); }
+.app-showcase__note { display: flex; align-items: center; gap: 1rem; max-width: 680px; padding: 1rem 1.2rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; }
+.app-showcase__note-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: #fff; background: rgba(196,181,253,.18); border-radius: 50%; }
+.app-showcase__note p { margin: 0; color: var(--v200); font-size: .88rem; line-height: 1.55; }
+.app-showcase__note strong { color: #fff; }
+@keyframes appOrbit { to { transform: rotate(356deg); } }
+
 .lightbox { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: 4vw; background: rgba(26, 11, 61, .92); backdrop-filter: blur(10px); animation: fade .3s; }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-height: 88vh; max-width: 92vw; border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); animation: zoomIn .5s var(--ease); }
@@ -536,7 +569,7 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
 }
 .team-card:hover { transform: translateY(-9px); border-color: var(--v300); box-shadow: var(--shadow-lg); }
 .team-card__portrait {
-  position: relative; display: grid; place-items: center; height: 190px; overflow: hidden;
+  position: relative; display: grid; place-items: center; height: 280px; overflow: hidden;
   background: radial-gradient(circle at 50% 70%, rgba(255,255,255,.82), transparent 34%), linear-gradient(140deg, #e9e3ff, #c9b8ff 55%, #a78bfa);
   isolation: isolate;
 }
@@ -548,8 +581,7 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
 }
 .team-card__portrait::before { transform: translate(20px, 48px); }
 .team-card__portrait::after { width: 280px; height: 280px; transform: translate(-12px, 75px); }
-.team-card__photo { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s var(--ease); }
-.team-card:hover .team-card__photo { transform: scale(1.05); }
+.team-card__photo { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .team-card__number { position: absolute; z-index: 3; top: 1rem; left: 1.1rem; padding: .25rem .45rem; color: var(--v800); background: rgba(255,255,255,.82); border-radius: 999px; font: 700 .78rem var(--f-title); letter-spacing: .12em; }
 .team-card__orbit { position: absolute; z-index: 3; top: 25px; right: 24px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.22); animation: teamPulse 2.8s ease-in-out infinite; }
 .team-card__avatar {
@@ -690,7 +722,7 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (max-width: 1220px) {
+@media (max-width: 1280px) {
   .burger { display: block; }
   .nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .6rem 4% 1.4rem;
@@ -723,6 +755,9 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
   .personas { grid-template-columns: 1fr; }
   .product-video { grid-template-columns: 1fr; gap: 2rem; }
   .product-video__copy { max-width: 680px; }
+  .app-showcase { grid-template-columns: 1fr; gap: 3.5rem; }
+  .app-showcase__media { max-width: 320px; }
+  .app-showcase__copy { max-width: 720px; margin-inline: auto; }
   .merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats__grid { grid-template-columns: 1fr 1fr; row-gap: 1.6rem; }
@@ -755,11 +790,15 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
   .product-video__frame { border-radius: 20px; }
   .product-video__label { top: .7rem; left: .7rem; padding: .4rem .65rem; font-size: .67rem; }
   .product-video__play { width: 58px; height: 58px; }
+  .app-showcase { gap: 2.5rem; }
+  .app-showcase__media { max-width: 280px; }
+  .app-showcase__points { grid-template-columns: 1fr; gap: .8rem; }
+  .app-showcase__note { align-items: flex-start; padding: .9rem; }
   .merch-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
   .merch-card__visual { aspect-ratio: 1.25 / 1; }
   .team-intro { margin-bottom: 4rem; }
   .team-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
-  .team-card__portrait { height: 175px; }
+  .team-card__portrait { height: 280px; }
   .gallery { grid-template-columns: 1fr; grid-auto-rows: 230px; }
   .gallery__item:nth-child(1), .gallery__item:nth-child(6) { grid-column: auto; }
   .stats { margin-top: -48px; }
