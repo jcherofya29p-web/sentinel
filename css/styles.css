@@ -501,13 +501,15 @@ model-viewer { display: block; width: 100%; height: 580px; background: transpare
   background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-lg);
 }
 .validation-card__media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--v100); }
-.validation-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
-.validation-card:hover .validation-card__media img { transform: scale(1.035); }
+.validation-card__link { display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }
+.validation-card__link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.validation-card__link:hover img { transform: scale(1.035); }
 .validation-card__play {
   position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 60px; height: 60px;
   color: var(--v800); background: rgba(255,255,255,.94); border-radius: 50%; box-shadow: 0 8px 26px rgba(26,11,61,.2);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); transition: transform .3s var(--ease), background .3s;
 }
+.validation-card__link:hover .validation-card__play { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
 .validation-card__play .ico { width: 1rem; height: 1rem; margin-left: 3px; fill: currentColor; stroke: none; }
 .validation-card__body { padding: 1.35rem 1.5rem 1.5rem; }
 .validation-card__body h3 { margin-bottom: .45rem; color: var(--v900); font-size: 1.2rem; }
